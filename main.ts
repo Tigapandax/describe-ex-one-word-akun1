@@ -11,6 +11,8 @@ const sourcePath = join(here, "one-line.txt");
 const word = readFileSync(sourcePath, "utf8").trim();
 
 // Gate validation: 1-111 characters, not only whitespace, exactly one word.
+// The word is written with no trailing newline: entry.txt is the word and
+// nothing else, and on an exact tie the smaller text places first.
 if (word.length < 1 || word.length > 111) {
   throw new Error(`entry must be 1-111 characters, got ${word.length}`);
 }
